@@ -1,0 +1,9 @@
+# Step 1: Import libraries import pandas as pd import numpy as np from sklearn.model_selection import train_test_split from sklearn.linear_model import LogisticRegression from sklearn.metrics import accuracy_score 
+# Step 2: Create Sample Dataset (No CSV needed) data = {     'Pclass': [1, 3, 2, 1, 3, 2, 1, 3, 2, 1],     'Sex': ['female', 'male', 'female', 'male', 'male', 'female', 'female', 'male', 'female', 'male'],     'Age': [25, 30, 22, 40, 35, 28, 19, 50, 21, 45],     'Fare': [100, 20, 50, 80, 15, 60, 120, 10, 55, 90],     'Survived': [1, 0, 1, 1, 0, 1, 1, 0, 1, 0] }  df = pd.DataFrame(data)  print("Dataset:\n", df) 
+# Step 3: Convert categorical to numeric df['Sex'] = df['Sex'].map({'male': 0, 'female': 1}) 
+# Step 4: Features & Target X = df[['Pclass', 'Sex', 'Age', 'Fare']] y = df['Survived'] 
+# Step 5: Train-test split X_train, X_test, y_train, y_test = train_test_split(     X, y, test_size=0.2, random_state=42 ) 
+# Step 6: Train Model model = LogisticRegression() model.fit(X_train, y_train)  
+# Step 7: Prediction y_pred = model.predict(X_test)  
+# Step 8: Output print("\nPredicted:", y_pred) print("Actual:", list(y_test))
+# Step 9: Accuracy print("\nAccuracy:", accuracy_score(y_test, y_pred))
